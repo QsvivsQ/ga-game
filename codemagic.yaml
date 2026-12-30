@@ -1,0 +1,20 @@
+# Сборка APK автоплеера «Башня» в Codemagic (без Gradle: aapt2 + javac + d8 + apksigner).
+# В Codemagic: добавьте репозиторий с этим проектом (GitHub/Bitbucket/GitLab),
+# выберите workflow «tower-autoplayer-apk» и нажмите Start new build.
+# Готовый файл появится в Artifacts как TowerAutoPlayer.apk.
+
+workflows:
+  tower-autoplayer-apk:
+    name: Tower AutoPlayer — APK
+    max_build_duration: 30
+    instance_type: mac_mini_m2
+    environment:
+      java: 17
+    scripts:
+      - name: Сборка APK (aapt2 + javac + d8 + apksigner)
+        script: |
+          chmod +x scripts/build_apk.sh
+          bash scripts/build_apk.sh
+    artifacts:
+      - TowerAutoPlayer.apk
+      - build/*.apk

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Автоплеер Башня</string>
+    <string name="acc_desc">Позволяет автоплееру «Башня» делать тапы по экрану в нужный момент. Приложение не читает содержимое других окон.</string>
+</resources>
